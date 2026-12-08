@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#080809" />
+  <title>NEXO | Negocio de Videojuegos Digitales y Recargas</title>
+  <meta name="description" content="Empieza hoy tu propio negocio digital de venta de videojuegos y recargas. Obtén precios de proveedor en PlayStation, Free Fire, Fortnite, Call of Duty Mobile y recibe de regalo el Panel Streaming." />
+
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #080809;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Animaciones Marquee Doble Carrusel */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 38s linear infinite;
+    }
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+    .animate-marquee-left:hover,
+    .animate-marquee-right:hover {
+      animation-play-state: paused;
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      50%, 100% { left: 160%; }
+    }
+
+    .glow-pink {
+      box-shadow: 0 10px 32px -5px rgba(236, 72, 153, 0.48);
+    }
+    .glow-pink:hover {
+      box-shadow: 0 14px 40px -4px rgba(244, 114, 182, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-[#080809] text-white antialiased overflow-x-clip selection:bg-pink-600 selection:text-white">
+
+  <div class="min-h-[100dvh] w-full max-w-full bg-[#080809] text-white flex flex-col overflow-x-clip">
+
+    <!-- ===================================================================== -->
+    <!-- GUIA: ENCABEZADO SUPERIOR                                             -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#080809]/90 backdrop-blur-2xl border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center min-w-0">
+          <a href="#" class="font-extrabold text-sm sm:text-2xl tracking-wider sm:tracking-widest text-white flex items-center select-none truncate">
+            <span>NEXO</span>
+            <span class="text-neutral-600 mx-1.5 sm:mx-2 font-light">|</span>
+            <span class="text-pink-500">GAMING &amp; RECARGAS<span class="text-white text-xs sm:text-base align-super ml-0.5 font-black">™</span></span>
+          </a>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-xs font-bold uppercase tracking-wider text-neutral-400">
+          <a href="#tablas-precios" class="hover:text-white transition-colors">Tablas de Ganancia</a>
+          <a href="#plataformas" class="hover:text-white transition-colors">Plataformas</a>
+          <a href="#regalo-panel" class="hover:text-white transition-colors">Regalo Panel</a>
+          <a href="#inscripcion" class="hover:text-white transition-colors">Acceso $10</a>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <a href="#inscripcion" class="px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-lg shadow-pink-950/60 cursor-pointer active:scale-95 whitespace-nowrap">
+            EMPEZAR HOY
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 w-full max-w-full overflow-x-clip">
+
+      <!-- =================================================================== -->
+      <!-- GUIA: HERO PRINCIPAL + VIDEO OPCIONAL (ENCENDIDO/APAGADO EN SCRIPT) -->
+      <!-- =================================================================== -->
+      <section class="relative pt-7 sm:pt-12 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[820px] h-[280px] sm:h-[360px] bg-pink-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-[10px] sm:text-xs font-mono font-bold tracking-wider sm:tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
+            SISTEMA COMPLETO · NEGOCIO DIGITAL DESDE CASA
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] uppercase max-w-4xl mx-auto break-words">
+            EMPIEZA HOY TU PROPIO NEGOCIO DE <span class="bg-gradient-to-r from-pink-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">VIDEOJUEGOS DIGITALES + RECARGAS</span> Y GANA POR CADA VENTA.
+          </h1>
+
+          <!-- =============================================================== -->
+          <!-- GUIA: BLOQUE DE VIDEO DE YOUTUBE (OPCIONAL)                     -->
+          <!-- Para activarlo: busca abajo en el <script> la línea             -->
+          <!-- "const MOSTRAR_VIDEO_YOUTUBE = false;" y cámbiala a "true",     -->
+          <!-- y pega tu código <iframe> de YouTube aquí dentro.               -->
+          <!-- =============================================================== -->
+          <div id="seccion-video-youtube" class="hidden w-full max-w-[780px] mx-auto shadow-2xl pt-2">
+            <div class="rounded-2xl sm:rounded-3xl p-1 sm:p-1.5 bg-gradient-to-b from-neutral-800/90 via-neutral-900/95 to-neutral-950 border border-neutral-800 overflow-hidden">
+              <div class="flex items-center justify-between px-3.5 sm:px-5 py-2 bg-neutral-950/90 border-b border-neutral-900/80 rounded-t-xl sm:rounded-t-2xl">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                  <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-neutral-200">
+                    EXPLICACIÓN DEL NEGOCIO DE VIDEOJUEGOS Y RECARGAS
+                  </span>
+                </div>
+                <span class="text-[10px] font-mono text-neutral-500 uppercase">VIDEO OFICIAL</span>
+              </div>
+              <div class="relative w-full aspect-video bg-black rounded-b-xl sm:rounded-b-2xl overflow-hidden">
+                <iframe
+                  class="w-full h-full border-0"
+                  src="https://www.youtube.com/embed/VIDEO_ID_AQUI?rel=0"
+                  title="Negocio de Videojuegos y Recargas"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-base text-neutral-300 font-light leading-relaxed max-w-2xl mx-auto">
+            Accede a precios directos de proveedor en recargas y juegos digitales para PlayStation 4/5, Free Fire, Fortnite y Call of Duty Mobile. <strong class="text-white font-semibold">Compra con descuento, revende al público y quédate con ganancias reales.</strong>
+          </p>
+
+          <!-- BOTONES HERO -->
+          <div class="w-full max-w-[740px] mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+            <a href="#inscripcion" class="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2 group btn-shimmer glow-pink">
+              <span>INSCRIBIRME POR SOLO $10 USD</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1.5 font-bold">→</span>
+            </a>
+            <a href="#tablas-precios" class="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.14] hover:border-pink-500/50 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2">
+              <span>📊 VER TABLA DE GANANCIAS</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: DOBLE CARRUSEL (SOLO PLATAFORMAS ACTIVAS + REGALO PANEL)      -->
+      <!-- =================================================================== -->
+      <section class="relative w-full max-w-full py-6 sm:py-8 bg-[#080809] border-y border-white/[0.06] overflow-hidden">
+        <div class="relative w-full max-w-full overflow-hidden py-2 space-y-3.5 select-none">
+          <div class="absolute top-0 bottom-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#080809] to-transparent z-20 pointer-events-none"></div>
+          <div class="absolute top-0 bottom-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#080809] to-transparent z-20 pointer-events-none"></div>
+
+          <div class="w-full overflow-hidden flex">
+            <div id="marquee-games-1" class="animate-marquee-left flex gap-3 sm:gap-4"></div>
+          </div>
+
+          <div class="w-full overflow-hidden flex">
+            <div id="marquee-games-2" class="animate-marquee-right flex gap-3 sm:gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: TABLAS REALES DE PRECIOS EDITABLES + SIMULADOR SINCRONIZADO   -->
+      <!-- =================================================================== -->
+      <section id="tablas-precios" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-pink-400">EJEMPLOS REALES DE RENTABILIDAD</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+            Tablas de Compra, Venta y Ganancia
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-400 font-light">
+            Selecciona un juego y edita la columna <strong>P. Venta</strong> con tus propios precios para calcular cuánto ganas por paquete y al mes.
+          </p>
+        </div>
+
+        <!-- PESTAÑAS SELECTORAS DE TABLA -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <button type="button" onclick="showGameTable('freefire', this)" class="game-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer bg-amber-500 text-black shadow-lg shadow-amber-950/50">
+            💎 Free Fire (40% Dscto)
+          </button>
+          <button type="button" onclick="showGameTable('cod', this)" class="game-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer bg-white/[0.05] text-neutral-300 hover:bg-white/[0.1] border border-white/10">
+            🎯 Call of Duty Mobile (35% Dscto)
+          </button>
+          <button type="button" onclick="showGameTable('fortnite', this)" class="game-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer bg-white/[0.05] text-neutral-300 hover:bg-white/[0.1] border border-white/10">
+            👑 Club de Fortnite
+          </button>
+        </div>
+
+        <!-- CONTENEDOR DE LA TABLA ACTIVA -->
+        <div id="game-table-container" class="max-w-4xl mx-auto rounded-3xl bg-[#101016]/95 border border-white/[0.1] overflow-hidden shadow-2xl"></div>
+
+        <!-- SIMULADOR RÁPIDO SINCRONIZADO CON LOS PRECIOS EDITADOS -->
+        <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-pink-950/25 via-[#101016] to-[#0b0b10] border border-pink-500/25 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1.5 text-center md:text-left">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-pink-400">SIMULADOR RÁPIDO</span>
+            <h3 class="text-lg sm:text-xl font-black text-white">Calcula tu proyección de ganancias</h3>
+            <p class="text-xs text-neutral-400 font-light">
+              Promedio actual de la tabla: <strong id="avg-gain-val" class="text-emerald-400 font-mono">+$3.29</strong> por venta (30 días).
+            </p>
+          </div>
+
+          <div class="w-full md:w-auto flex flex-col sm:flex-row items-center gap-5">
+            <div class="w-full sm:w-48 space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-neutral-400">Ventas al día:</span>
+                <span id="sales-per-day-val" class="text-pink-400 font-mono">5 ventas</span>
+              </div>
+              <input
+                id="sales-slider"
+                type="range"
+                min="1"
+                max="30"
+                value="5"
+                oninput="updateProfitSimulator()"
+                class="w-full accent-pink-500 cursor-pointer"
+              />
+            </div>
+
+            <div class="px-5 py-3 rounded-2xl bg-black/60 border border-white/10 text-center min-w-[175px]">
+              <span class="text-[10px] font-mono text-neutral-400 block uppercase">Ganancia Mensual Est.</span>
+              <span id="monthly-profit-val" class="text-2xl font-black text-emerald-400 font-mono">+$493.50</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: QUÉ APRENDERÁS (SOLO PS4/PS5, FREE FIRE, FORTNITE Y COD)      -->
+      <!-- =================================================================== -->
+      <section id="plataformas" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/[0.06] space-y-10">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-pink-400">CATÁLOGO DE ALTA DEMANDA</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+            ¿Qué aprenderás y qué beneficios obtendrás?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- PlayStation 4 y 5 -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-blue-950/35 via-[#101016] to-[#0b0b10] border border-blue-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-black text-blue-400 uppercase tracking-wider">🎯 PLAYSTATION 4 Y 5</span>
+              <span class="text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30 px-2.5 py-0.5 rounded-full">Hasta 50% Dscto</span>
+            </div>
+            <h3 class="text-lg font-black text-white">Videojuegos Digitales PS4 &amp; PS5</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-300 font-light">
+              <li class="flex items-start gap-2"><span class="text-blue-400 font-bold">✓</span><span>Obtén videojuegos digitales con hasta un <strong>50% de descuento</strong>.</span></li>
+              <li class="flex items-start gap-2"><span class="text-blue-400 font-bold">✓</span><span>Aprende a comercializarlos y generar hasta un <strong>150% de ganancias</strong>.</span></li>
+            </ul>
+          </div>
+
+          <!-- Free Fire -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-amber-950/35 via-[#101016] to-[#0b0b10] border border-amber-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-black text-amber-400 uppercase tracking-wider">🔥 FREE FIRE</span>
+              <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full">Hasta 50% Dscto</span>
+            </div>
+            <h3 class="text-lg font-black text-white">Diamantes y Paquetes al Instante</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-300 font-light">
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✓</span><span>Método exclusivo para conseguir paquetes de diamantes con hasta un <strong>50% de descuento</strong>.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✓</span><span>Aprende a comercializar diamantes, membresías y paquetes diarios.</span></li>
+            </ul>
+          </div>
+
+          <!-- Fortnite -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-violet-950/35 via-[#101016] to-[#0b0b10] border border-violet-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-black text-violet-400 uppercase tracking-wider">🎯 FORTNITE</span>
+              <span class="text-[11px] font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30 px-2.5 py-0.5 rounded-full">Hasta 60% Dscto</span>
+            </div>
+            <h3 class="text-lg font-black text-white">Pavos (V-Bucks) &amp; Club de Fortnite</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-300 font-light">
+              <li class="flex items-start gap-2"><span class="text-violet-400 font-bold">✓</span><span>Acceso a <strong>proveedores directos</strong> verificados.</span></li>
+              <li class="flex items-start gap-2"><span class="text-violet-400 font-bold">✓</span><span>Consigue monedas V-Bucks con hasta un <strong>60% de descuento</strong> y Club de Fortnite desde $3 USD.</span></li>
+            </ul>
+          </div>
+
+          <!-- Call of Duty Mobile -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-emerald-950/35 via-[#101016] to-[#0b0b10] border border-emerald-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-black text-emerald-400 uppercase tracking-wider">🎮 CALL OF DUTY MOBILE</span>
+              <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Hasta 40% Dscto</span>
+            </div>
+            <h3 class="text-lg font-black text-white">Paquetes de CP con Descuento</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-300 font-light">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Método directo para conseguir paquetes de CP con hasta un <strong>40% de descuento</strong>.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Abastece jugadores y revendedores con entrega rápida.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: BONO DE REGALO (PANEL STREAMING + LOS 2 ENLACES)              -->
+      <!-- =================================================================== -->
+      <section id="regalo-panel" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="p-6 sm:p-10 rounded-[32px] bg-gradient-to-r from-amber-950/45 via-[#141218] to-pink-950/35 border border-amber-500/45 shadow-2xl space-y-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-mono font-black uppercase tracking-widest">
+              🎁 REGALO INCLUIDO CON TU INSCRIPCIÓN
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+              Panel Mayorista Streaming (+100 Plataformas)
+            </h2>
+            <p class="text-xs sm:text-base text-neutral-200 font-light leading-relaxed max-w-3xl">
+              Al inscribirte hoy también recibes de regalo la activación del <strong class="text-white font-semibold">Panel Mayorista Streaming</strong> para que puedas vender Netflix, Disney+, Spotify, Max, Canva y más de 100 servicios digitales junto con tus videojuegos y recargas.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+            <a
+              href="https://nexopanel.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-black text-xs uppercase tracking-wider text-center transition-all shadow-lg"
+            >
+              💎 Ver detalles del Panel Streaming →
+            </a>
+            <a
+              href="https://nexostream-vip.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-white font-bold text-xs uppercase tracking-wider text-center transition-all"
+            >
+              🌐 Ir a la Web de Información General →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GUIA: TARJETA DE INSCRIPCIÓN ($10 USD + CUPÓN DE DESCUENTO A $5)    -->
+      <!-- =================================================================== -->
+      <section id="inscripcion" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/[0.08]">
+        <div class="max-w-lg mx-auto relative flex flex-col p-7 sm:p-10 rounded-3xl bg-[#101016]/95 border-2 border-pink-500/80 shadow-[0_0_45px_rgba(236,72,153,0.22)] text-center space-y-6">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-pink-600 to-rose-600 text-white text-[10px] font-black uppercase tracking-widest py-1.5 px-4 rounded-full shadow-lg whitespace-nowrap">
+            OFERTA ESPECIAL · PAGO ÚNICO
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded font-bold bg-pink-500/15 text-pink-300 border border-pink-500/30">
+              ACCESO COMPLETO + PANEL STREAMING
+            </span>
+            <h3 class="text-2xl font-black text-white uppercase">Negocio de Videojuegos Digitales + Recargas</h3>
+
+            <div id="price-normal" class="pt-2 flex flex-col items-center">
+              <span class="text-sm text-neutral-500 line-through">Precio regular: $16.90 USD</span>
+              <div class="flex items-baseline justify-center gap-1.5 pt-1">
+                <span class="text-5xl font-black text-white">$10</span>
+                <span class="text-sm text-neutral-400 font-bold">USD · Pago único</span>
+              </div>
+            </div>
+
+            <div id="price-discounted" class="hidden pt-2 flex-col items-center space-y-1">
+              <span class="text-sm text-neutral-500 line-through">$10.00 USD</span>
+              <div class="flex items-baseline justify-center gap-1.5">
+                <span id="new-price-text" class="text-5xl font-black text-emerald-400">$5.00</span>
+                <span class="text-sm text-neutral-400 font-bold">USD · Pago único</span>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-3 py-0.5 rounded-full">
+                CUPÓN APLICADO ✅
+              </span>
+            </div>
+          </div>
+
+          <div id="coupon-box" class="text-left">
+            <div class="flex gap-2">
+              <input
+                id="coupon-input"
+                type="text"
+                placeholder="¿Tienes un código de descuento?"
+                class="flex-1 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-neutral-500 uppercase focus:outline-none focus:border-pink-500"
+              />
+              <button
+                type="button"
+                onclick="aplicarCuponJuegos()"
+                class="px-5 py-3 rounded-xl bg-pink-500/15 hover:bg-pink-600 border border-pink-500/40 text-pink-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shrink-0"
+              >
+                Aplicar
+              </button>
+            </div>
+            <p id="coupon-msg" class="text-center text-xs mt-2 min-h-[16px] font-medium"></p>
+          </div>
+
+          <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+            Compra con descuento, vende videojuegos y recargas, genera ingresos desde casa y construye tu propio negocio digital con <strong class="text-amber-300 font-semibold">Panel Streaming de regalo</strong>.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <a
+              id="btn-buy-juegos"
+              href="https://wa.me/593991296279?text=Hola%2C%20quiero%20inscribirme%20al%20Negocio%20de%20Videojuegos%20Digitales%20%2B%20Recargas%20por%20%2410%20USD%20(con%20el%20Panel%20Streaming%20de%20regalo)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full block text-center py-4 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-lg hover:scale-[1.02] active:scale-[0.98] btn-shimmer glow-pink"
+            >
+              🎮 ¡INSCRIBIRME HOY POR SOLO $10 USD! →
+            </a>
+            <p class="text-[10px] text-neutral-500 uppercase tracking-wider">
+              Activación inmediata vía WhatsApp · Sin mensualidades
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- GUIA: PIE DE PÁGINA (FOOTER)                                          -->
+    <!-- ===================================================================== -->
+    <footer class="w-full bg-[#080809] border-t border-white/[0.08] py-8 pb-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div class="flex items-center gap-2 text-center sm:text-left">
+          <span class="font-extrabold tracking-widest text-white">NEXO | GAMING &amp; RECARGAS™</span>
+          <span>· © 2026 Todos los derechos reservados.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="https://nexostream-vip.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Web de más info</a>
+          <a href="https://wa.me/593991296279" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUIA: DOBLE GLOBO FLOTANTE ELEVADO (WHATSAPP ARAÑA + WEB MÁS INFO)    -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-24 sm:bottom-20 right-4 sm:right-6 z-40 flex flex-col items-end gap-3 select-none">
+
+    <div class="flex items-center gap-2.5">
+      <div id="wa-bubble" class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-neutral-950/95 border border-neutral-800 text-xs shadow-2xl backdrop-blur-xl">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <a href="https://wa.me/593991296279?text=%C2%A1Hola!%20Tengo%20una%20consulta%20sobre%20el%20Negocio%20de%20Videojuegos%20y%20Recargas." target="_blank" rel="noopener noreferrer" class="flex flex-col text-left hover:opacity-90 transition-opacity">
+          <span class="text-white font-bold tracking-tight text-[11px]">¿Tienes preguntas?</span>
+          <span class="text-neutral-400 text-[10px]">Escríbenos por WhatsApp</span>
+        </a>
+        <button type="button" onclick="document.getElementById('wa-bubble').remove()" class="ml-1 p-1 text-neutral-500 hover:text-white rounded-lg hover:bg-neutral-900 transition-colors cursor-pointer" title="Cerrar mensaje">
+          ✕
+        </button>
+      </div>
+
+      <a
+        href="https://wa.me/593991296279?text=%C2%A1Hola!%20Quisiera%20inscribirme%20al%20Negocio%20de%20Videojuegos%20y%20Recargas."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        class="relative group flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#05080d] shadow-xl shadow-emerald-950/60 hover:shadow-emerald-500/40 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
+      >
+        <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping group-hover:opacity-50"></span>
+        <svg class="w-8 h-8 relative z-10 transition-transform duration-300 group-hover:rotate-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="32" cy="24" rx="7" ry="9" fill="currentColor" stroke="none"/>
+          <circle cx="32" cy="38" r="5.5" fill="currentColor" stroke="none"/>
+          <path d="M26 32 L13 21 L8 34" />
+          <path d="M25 36 L10 33 L7 47" />
+          <path d="M26 40 L14 45 L13 57" />
+          <path d="M38 32 L51 21 L56 34" />
+          <path d="M39 36 L54 33 L57 47" />
+          <path d="M38 40 L50 45 L51 57" />
+        </svg>
+        <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-black text-[#25D366] border border-[#25D366] text-[9px] font-black z-20">WA</span>
+      </a>
+    </div>
+
+    <a
+      href="https://nexostream-vip.netlify.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ver más info y beneficios"
+      class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#11131a]/95 hover:bg-pink-600 border border-white/15 hover:border-pink-600 text-white shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-105 active:scale-95"
+    >
+      <span class="w-2 h-2 rounded-full bg-pink-500 group-hover:bg-white animate-pulse"></span>
+      <span class="text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">Ver más info y beneficios →</span>
+    </a>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // GUIA 1: INTERRUPTOR PARA MOSTRAR U OCULTAR EL VIDEO DE YOUTUBE
+    // =========================================================================
+    const MOSTRAR_VIDEO_YOUTUBE = false;
+
+    const videoSection = document.getElementById("seccion-video-youtube");
+    if (videoSection && MOSTRAR_VIDEO_YOUTUBE) {
+      videoSection.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // GUIA 2: CUPÓN DE DESCUENTO (BAJA DE $10 A $5.00 USD)
+    // =========================================================================
+    const WHATSAPP_NUMBER = "593991296279";
+    const CUPONES_VALIDOS = ["NEXO5", "YTNEXO"];
+    const PRECIO_CON_CUPON = "$5.00";
+
+    function aplicarCuponJuegos() {
+      const input = document.getElementById("coupon-input").value.trim().toUpperCase();
+      const msg = document.getElementById("coupon-msg");
+      const priceNormal = document.getElementById("price-normal");
+      const priceDiscounted = document.getElementById("price-discounted");
+      const newPriceText = document.getElementById("new-price-text");
+      const btnBuy = document.getElementById("btn-buy-juegos");
+
+      if (CUPONES_VALIDOS.includes(input)) {
+        msg.style.color = "#34d399";
+        msg.textContent = "¡Cupón " + input + " aplicado!";
+
+        priceNormal.classList.add("hidden");
+        priceDiscounted.classList.remove("hidden");
+        priceDiscounted.classList.add("flex");
+        newPriceText.textContent = PRECIO_CON_CUPON;
+
+        btnBuy.textContent = `🎮 ¡INSCRIBIRME HOY POR SOLO ${PRECIO_CON_CUPON} USD! →`;
+        const mensajeWA = `Hola, usé el cupón ${input} y quiero inscribirme al Negocio de Videojuegos Digitales + Recargas por ${PRECIO_CON_CUPON} USD (con el Panel Streaming de regalo).`;
+        btnBuy.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensajeWA)}`;
+
+        document.getElementById("coupon-box").classList.add("hidden");
+      } else {
+        msg.style.color = "#f87171";
+        msg.textContent = "Cupón inválido.";
+        setTimeout(() => { msg.textContent = ""; }, 3000);
+      }
+    }
+
+    // =========================================================================
+    // GUIA 3: TARJETAS DEL DOBLE CARRUSEL
+    // =========================================================================
+    const gamesRow1 = [
+      { titulo: "PLAYSTATION 4 & 5", subtitulo: "Hasta 50% Dscto · 150% Ganancia", color: "from-blue-950 to-neutral-950", borde: "border-blue-500/30" },
+      { titulo: "FREE FIRE DIAMANTES", subtitulo: "Hasta 40% - 50% de Descuento", color: "from-amber-950 to-neutral-950", borde: "border-amber-500/30" },
+      { titulo: "FORTNITE V-BUCKS", subtitulo: "Hasta 60% Dscto · Club Fortnite", color: "from-violet-950 to-neutral-950", borde: "border-violet-500/30" },
+      { titulo: "CALL OF DUTY MOBILE", subtitulo: "Paquetes de CP con 35%-40% Dscto", color: "from-emerald-950 to-neutral-950", borde: "border-emerald-500/30" }
+    ];
+
+    const gamesRow2 = [
+      { titulo: "REGALO: PANEL STREAMING", subtitulo: "+100 Plataformas Incluidas", color: "from-pink-950 to-neutral-950", borde: "border-pink-500/30" },
+      { titulo: "RECARGAS AL INSTANTE", subtitulo: "Precios Directos de Proveedor", color: "from-amber-950 to-neutral-950", borde: "border-amber-500/30" },
+      { titulo: "JUEGOS DIGITALES PS4/PS5", subtitulo: "Márgenes de Hasta 150%", color: "from-blue-950 to-neutral-950", borde: "border-blue-500/30" },
+      { titulo: "CLUB DE FORTNITE", subtitulo: "Planes 1, 3 y 6 Meses", color: "from-violet-950 to-neutral-950", borde: "border-violet-500/30" }
+    ];
+
+    function renderGameMarquee(id, items) {
+      const container = document.getElementById(id);
+      const loop = [...items, ...items, ...items];
+      container.innerHTML = loop.map(item => `
+        <div class="w-56 sm:w-64 rounded-2xl bg-gradient-to-br ${item.color} border ${item.borde} p-4 flex flex-col justify-between flex-shrink-0 shadow-lg">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400">PROVEEDOR DIRECTO</span>
+          <div class="mt-2">
+            <h4 class="text-xs sm:text-sm font-black text-white">${item.titulo}</h4>
+            <p class="text-[11px] text-neutral-300 mt-0.5">${item.subtitulo}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderGameMarquee("marquee-games-1", gamesRow1);
+    renderGameMarquee("marquee-games-2", gamesRow2);
+
+    // =========================================================================
+    // GUIA 4: TABLAS EDITABLES + SINCRONIZACIÓN CON EL SIMULADOR RÁPIDO
+    // =========================================================================
+    const tablasJuegos = {
+      freefire: {
+        titulo: "💎 RECARGA FREE FIRE — 40% Dscto",
+        badgeColor: "bg-amber-500 text-black",
+        filas: [
+          { paquete: "100+10 Diamantes", normal: "$0.99", prov: "$0.66", venta: "$0.89" },
+          { paquete: "310+31 Diamantes", normal: "$2.99", prov: "$1.98", venta: "$2.59" },
+          { paquete: "520+52 Diamantes", normal: "$4.99", prov: "$3.35", venta: "$4.59" },
+          { paquete: "1060+106 Diamantes", normal: "$9.99", prov: "$6.21", venta: "$8.99" },
+          { paquete: "2180+218 Diamantes", normal: "$19.99", prov: "$12.32", venta: "$16.99" },
+          { paquete: "5600+560 Diamantes", normal: "$49.99", prov: "$31.35", venta: "$44.99" }
+        ]
+      },
+      cod: {
+        titulo: "🎯 RECARGA CALL OF DUTY MOBILE — 35% Dscto",
+        badgeColor: "bg-emerald-500 text-black",
+        filas: [
+          { paquete: "400+60 CP", normal: "$4.99", prov: "$3.24", venta: "$4.59" },
+          { paquete: "800+160 CP", normal: "$9.99", prov: "$6.49", venta: "$8.59" },
+          { paquete: "2000+600 CP", normal: "$24.99", prov: "$16.24", venta: "$22.59" },
+          { paquete: "4000+1400 CP", normal: "$49.99", prov: "$32.49", venta: "$46.59" }
+        ]
+      },
+      fortnite: {
+        titulo: "👑 CLUB DE FORTNITE — Precio Proveedor",
+        badgeColor: "bg-violet-600 text-white",
+        filas: [
+          { paquete: "Club Fortnite · 1 Mes", normal: "$11.99", prov: "$3.00", venta: "$8.99" },
+          { paquete: "Club Fortnite · 3 Meses", normal: "$35.97", prov: "$6.00", venta: "$22.99" },
+          { paquete: "Club Fortnite · 6 Meses", normal: "$71.94", prov: "$9.00", venta: "$39.99" }
+        ]
+      }
+    };
+
+    function parseMoney(str) {
+      return parseFloat(String(str).replace(/[^0-9.-]+/g, "")) || 0;
+    }
+
+    function formatSignedMoney(num) {
+      const sign = num < 0 ? "-" : "+";
+      return `${sign}$${Math.abs(num).toFixed(2)}`;
+    }
+
+    // Calcula el promedio de ganancias de todas las filas visibles en la tabla actual
+    function syncSimulatorWithTable() {
+      const inputs = Array.from(document.querySelectorAll(".editable-sale-input"));
+      if (!inputs.length) return 0;
+
+      let totalProfit = 0;
+      inputs.forEach(inp => {
+        const prov = parseFloat(inp.getAttribute("data-prov")) || 0;
+        const sale = parseFloat(inp.value);
+        if (!isNaN(sale)) {
+          totalProfit += (sale - prov);
+        }
+      });
+
+      const avgProfit = totalProfit / inputs.length;
+      const avgEl = document.getElementById("avg-gain-val");
+      if (avgEl) {
+        avgEl.textContent = formatSignedMoney(avgProfit);
+        avgEl.className = avgProfit >= 0
+          ? "text-emerald-400 font-mono font-bold"
+          : "text-rose-400 font-mono font-bold";
+      }
+
+      updateProfitSimulator(avgProfit);
+      return avgProfit;
+    }
+
+    function recalcRowGain(inputEl) {
+      const provCost = parseFloat(inputEl.getAttribute("data-prov")) || 0;
+      const salePrice = parseFloat(inputEl.value);
+      const gainCell = inputEl.closest("tr").querySelector(".row-gain-cell");
+
+      if (isNaN(salePrice)) {
+        gainCell.textContent = "$0.00";
+        gainCell.className = "row-gain-cell py-3 px-4 font-mono font-black text-neutral-400 whitespace-nowrap";
+      } else {
+        const profit = salePrice - provCost;
+        gainCell.textContent = formatSignedMoney(profit);
+        gainCell.className = profit >= 0
+          ? "row-gain-cell py-3 px-4 font-mono font-black text-emerald-400 whitespace-nowrap"
+          : "row-gain-cell py-3 px-4 font-mono font-black text-rose-400 whitespace-nowrap";
+      }
+
+      syncSimulatorWithTable();
+    }
+
+    function showGameTable(gameKey, btn) {
+      document.querySelectorAll(".game-tab-btn").forEach(b => {
+        b.className = "game-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer bg-white/[0.05] text-neutral-300 hover:bg-white/[0.1] border border-white/10";
+      });
+
+      const activeColors = {
+        freefire: "bg-amber-500 text-black shadow-lg shadow-amber-950/50",
+        cod: "bg-emerald-500 text-black shadow-lg shadow-emerald-950/50",
+        fortnite: "bg-violet-600 text-white shadow-lg shadow-violet-950/50"
+      };
+      btn.className = `game-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all cursor-pointer ${activeColors[gameKey]}`;
+
+      const data = tablasJuegos[gameKey];
+      const container = document.getElementById("game-table-container");
+
+      container.innerHTML = `
+        <div class="px-5 py-4 ${data.badgeColor} font-black text-xs sm:text-sm uppercase tracking-wider flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>${data.titulo}</span>
+          <span class="text-[11px] font-bold opacity-90">✏️ Edita "P. Venta" y mira tu ganancia en vivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] bg-white/[0.02] text-[10px] sm:text-xs font-mono uppercase text-neutral-400">
+                <th class="py-3.5 px-4 whitespace-nowrap">PAQUETE</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">PRECIO NORMAL</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">P. PROVEEDOR</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">P. VENTA (EDITABLE)</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">TU GANANCIA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+              ${data.filas.map(f => {
+                const provNum = parseMoney(f.prov);
+                const ventaNum = parseMoney(f.venta);
+                const profitNum = ventaNum - provNum;
+                const gainClass = profitNum >= 0 ? "text-emerald-400" : "text-rose-400";
+
+                return `
+                  <tr class="hover:bg-white/[0.03] transition-colors">
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">${f.paquete}</td>
+                    <td class="py-3 px-4 font-mono text-rose-400 line-through whitespace-nowrap">${f.normal}</td>
+                    <td class="py-3 px-4 font-mono font-bold text-sky-400 whitespace-nowrap">${f.prov}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                      <div class="inline-flex items-center rounded-lg bg-white/[0.06] border border-white/15 focus-within:border-pink-500 px-2 py-1">
+                        <span class="text-neutral-400 font-mono text-xs mr-1">$</span>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          value="${ventaNum.toFixed(2)}"
+                          data-prov="${provNum}"
+                          oninput="recalcRowGain(this)"
+                          aria-label="Precio de venta para ${f.paquete}"
+                          class="editable-sale-input w-20 bg-transparent text-white font-mono text-xs sm:text-sm font-bold focus:outline-none"
+                        />
+                      </div>
+                    </td>
+                    <td class="row-gain-cell py-3 px-4 font-mono font-black ${gainClass} whitespace-nowrap">${formatSignedMoney(profitNum)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      syncSimulatorWithTable();
+    }
+
+    function updateProfitSimulator(customAvgProfit = null) {
+      const salesPerDay = Number(document.getElementById("sales-slider").value);
+      document.getElementById("sales-per-day-val").textContent = `${salesPerDay} venta${salesPerDay === 1 ? '' : 's'}`;
+
+      let avgProfit = customAvgProfit;
+      if (typeof avgProfit !== "number") {
+        const avgText = document.getElementById("avg-gain-val")?.textContent || "+3.29";
+        avgProfit = parseFloat(avgText.replace(/[^0-9.-]+/g, "")) || 0;
+      }
+
+      const monthly = avgProfit * salesPerDay * 30;
+      const monthlyEl = document.getElementById("monthly-profit-val");
+      monthlyEl.textContent = formatSignedMoney(monthly);
+      monthlyEl.className = monthly >= 0
+        ? "text-2xl font-black text-emerald-400 font-mono"
+        : "text-2xl font-black text-rose-400 font-mono";
+    }
+
+    // Cargar tabla inicial de Free Fire y sincronizar simulador
+    showGameTable('freefire', document.querySelector('.game-tab-btn'));
+  </script>
+</body>
+</html>
